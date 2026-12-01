@@ -125,3 +125,9 @@ Confidentialité : le compte d'une boutique n'est montré qu'au client de la com
 Les lignes sont remplacées (`INSERT OR REPLACE`) sans toucher aux autres. Pour repartir d'une base vide, créer une nouvelle base D1, la relier au site (binding `DB`), laisser le site créer ses tables à la première visite, puis rejouer le fichier. En complément, D1 sait revenir en arrière à un instant précis (Time Travel : 30 jours avec la formule Workers Payant, 7 jours en gratuit) : `npx wrangler d1 time-travel restore marche-gabon-db --timestamp=...`.
 
 **Essai de restauration.** À refaire de temps en temps sur une base de test : une sauvegarde jamais restaurée n'est pas une garantie.
+
+## Sauvegarde locale (copie de la base sur l'ordinateur, au Gabon)
+
+Double-cliquer sur `SAUVEGARDE_LOCALE.bat` : la base D1 complète est téléchargée (`wrangler d1 export --remote`), chiffrée avec un mot de passe (AES-256-GCM, clé dérivée par scrypt), vérifiée, puis rangée dans `Documents\Sauvegardes-MarcheGabon` (ou le dossier de la variable `MG_SAUVEGARDES`, par exemple un disque externe). Les 30 dernières copies sont gardées. Aucune copie en clair ne reste sur le disque. La première fois, une page Cloudflare s'ouvre pour autoriser l'accès (`wrangler login`).
+
+Pour relire une copie, glisser le fichier `.sauvegarde` sur `OUVRIR_SAUVEGARDE.bat` : un fichier `.sql` lisible est créé à côté (à supprimer après usage). Sans le mot de passe, une copie est irrécupérable.
